@@ -1,0 +1,2 @@
+# Carry the local npm cache preference into the new worktree.
+/.npmrc
