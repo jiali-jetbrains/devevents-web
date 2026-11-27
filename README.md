@@ -15,18 +15,20 @@ Open [the local catalogue](http://127.0.0.1:5173). Run `npm test` for the filter
 
 ## Webinar walkthrough
 
-Before going live, open this checkout and its sibling `devevents-docs` in IntelliJ IDEA 2026.3 so both appear in Home. Install Chrome DevTools Connect, have Chrome available, and confirm that your selected Air agent can load the bundled `chrome-devtools-cli` skill and open the local URL. The catalogue and browser workflow need no separate service account. Air agent access depends on the provider you choose. [Chrome DevTools Connect setup](https://blog.jetbrains.com/webstorm/2026/08/chrome-connect-webstorm/) · [Air quickstart](https://www.jetbrains.com/help/idea/air-quickstart-guide.html)
+Before going live, open this checkout and its sibling `devevents-admin` in IntelliJ IDEA 2026.3 so both appear in Home. Install Chrome DevTools Connect, have Chrome available, and confirm that your selected Air agent can load the bundled `chrome-devtools-cli` skill and open the local URL. The catalogue and browser workflow need no separate service account. Air agent access depends on the provider you choose. [Chrome DevTools Connect setup](https://blog.jetbrains.com/webstorm/2026/08/chrome-connect-webstorm/) · [Air quickstart](https://www.jetbrains.com/help/idea/air-quickstart-guide.html)
 
-Keep the baseline server running on port 5173 throughout the demo. To replay after integrating changes, start each repository on a fresh branch from its `demo-start` tag before creating the next worktree.
+Run the public catalogue on [port 5173](http://127.0.0.1:5173) and the [organizer dashboard](../devevents-admin/README.md) on [port 5175](http://127.0.0.1:5175) in separate terminals. To replay after integrating changes, start each repository on a fresh branch from its `webinar-baseline` tag before creating the next worktree.
+
+> We maintain the public website and an internal organizer dashboard. While one agent improves the event creation form, I’ll investigate a bug on the public website.
 
 | Time | Show |
 | --- | --- |
-| 0–2 min | Open the baseline in Chrome. Start on **All**, which shows four events. Click **Frontend** and show the empty result. |
-| 2–5 min | Return to IDE Home and start the docs session in `devevents-docs` using the prompt below. Return to the web project while that session runs. |
+| 0–3 min | Introduce the public catalogue and organizer dashboard. In IDE Home, start a **Local** Air session in `devevents-admin` using the organizer prompt below. |
+| 3–5 min | Switch to the public catalogue while the organizer session runs. Show the four results under **All**, then click **Frontend** to show the empty result. |
 | 5–8 min | Create a worktree from the web project. Show the isolated branch and the option to copy local project setup. |
 | 8–15 min | Start the web session with the Chrome prompt below. Show the agent reproducing the issue, changing the code, and checking Chrome again. |
 | 15–19 min | Review the diff and the new test. Commit on the worktree branch and cherry-pick the commit onto the baseline branch. Reload port 5173. |
-| 19–22 min | Return to the docs session and review the FAQ change against the submission guide. |
+| 19–22 min | Return to the organizer session, review the diff, and try typing or pasting a title longer than 120 characters. Save a draft and check that the counter resets. |
 | 22–25 min | Leave time for questions or run the worktree verification prompt. |
 
 ### Worktree setup
@@ -35,9 +37,9 @@ From Home, use the web project's **Version Control → New Worktree**, or use **
 
 Open the new worktree from its reported path. In its terminal, run `npm ci` and `npm run dev -- --port 5174`. Start a **Local** Air session targeting that worktree. You can also demonstrate Air's **New Local Worktree** run mode from the original web project. With that workflow, have the agent install dependencies and start the server directly in the generated checkout. [IntelliJ IDEA worktrees](https://www.jetbrains.com/help/idea/use-git-worktrees.html) · [Air worktree sessions](https://www.jetbrains.com/help/air/air-in-ides-start-a-session.html#start-a-session-in-a-new-worktree)
 
-### Prompt for the docs session
+### Prompt for the organizer session
 
-> Read `submission-guide.md` and `faq.md`. In `faq.md`, add a short checklist for a first-time event organizer. Use the existing guide as the source for the required details and review timing. Keep the current FAQ answers and summarize your change for review.
+> In `devevents-admin`, add a live character counter beside the Event title field in the creation form. Show `0 / 120` when the field is empty. Limit the title to 120 characters for typing and pasting. Associate the counter with the field for screen readers. Keep the existing draft save flow and make sure saving resets the title and counter. Run `npm run build` and leave the changes ready for review.
 
 ### Prompt for the web worktree session
 
