@@ -3,3 +3,5 @@ dist/
 .idea/
 .DS_Store
 /.npmrc
+.env.local
+.env.*.local

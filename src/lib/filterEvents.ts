@@ -1,8 +1,10 @@
-import { demoDate, type DeveloperEvent } from '../events'
+import { demoDate, type DeveloperEvent } from '../data/events'
+
+export type TopicFilter = string
 
 export function filterEvents(
   events: readonly DeveloperEvent[],
-  topic: string,
+  topic: TopicFilter,
   search: string,
   showPast: boolean,
 ): DeveloperEvent[] {
@@ -10,8 +12,7 @@ export function filterEvents(
 
   return events.filter((event) => {
     const matchesTopic = topic === 'all' || event.topic === topic
-    const matchesSearch = [event.title, event.topic, event.description]
-      .some((field) => field.toLowerCase().includes(query))
+    const matchesSearch = event.title.toLowerCase().includes(query)
     const matchesDate = showPast || event.date >= demoDate
 
     return matchesTopic && matchesSearch && matchesDate

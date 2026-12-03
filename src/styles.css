@@ -33,7 +33,34 @@ button { cursor: pointer; }
 .site-header .shell {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
   min-height: 64px;
+  padding-block: 12px;
+}
+
+.site-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+
+.site-identity p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.environment-label {
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--primary);
+  background: #f0eaf7;
+  font-size: 0.875rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 .wordmark {
@@ -60,12 +87,6 @@ main.shell { padding-bottom: 56px; }
   font-size: clamp(2.5rem, 6vw, 4.6rem);
   line-height: 1;
   letter-spacing: -0.07em;
-}
-
-.intro p {
-  margin: 14px 0 0;
-  color: var(--muted);
-  line-height: 1.5;
 }
 
 .calendar-date {

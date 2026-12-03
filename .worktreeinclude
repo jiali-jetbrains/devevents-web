@@ -1,2 +1,3 @@
-# Carry the local npm cache preference into the new worktree.
+# Carry the local environment label and npm cache preference into the new worktree.
+/.env.local
 /.npmrc
