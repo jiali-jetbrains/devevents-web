@@ -3,8 +3,8 @@ import type { TopicFilter } from '../lib/filterEvents'
 
 const topics: { value: TopicFilter; label: string }[] = [
   { value: 'all', label: 'All' },
-  { value: 'Frontend', label: topicLabels.frontend },
-  { value: 'Backend', label: topicLabels.backend },
+  { value: 'frontend', label: topicLabels.frontend },
+  { value: 'backend', label: topicLabels.backend },
 ]
 
 interface EventFiltersProps {
