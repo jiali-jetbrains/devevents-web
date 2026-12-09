@@ -1,0 +1,17 @@
+.event-details-toggle {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  color: var(--primary);
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.event-details-toggle:hover {
+  background: #f0eaf7;
+}
+
+.event-card .event-details-toggle + p {
+  margin-top: 8px;
+}
