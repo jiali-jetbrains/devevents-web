@@ -1,4 +1,6 @@
+import { useId, useState } from 'react'
 import { demoDate, topicLabels, type DeveloperEvent } from '../data/events'
+import './EventCard.css'
 
 const shortMonth = new Intl.DateTimeFormat('en-US', {
   month: 'short',
@@ -11,6 +13,8 @@ const fullDate = new Intl.DateTimeFormat('en-US', {
 })
 
 export function EventCard({ event }: { event: DeveloperEvent }) {
+  const [isExpanded, setIsExpanded] = useState(false)
+  const detailsId = useId()
   const date = new Date(event.date)
   const isPast = event.date < demoDate
 
@@ -28,7 +32,16 @@ export function EventCard({ event }: { event: DeveloperEvent }) {
         </div>
       </div>
       <h2>{event.title}</h2>
-      <p>{event.description}</p>
+      <button
+        className="event-details-toggle"
+        type="button"
+        aria-expanded={isExpanded}
+        aria-controls={detailsId}
+        onClick={() => setIsExpanded((expanded) => !expanded)}
+      >
+        {isExpanded ? 'Hide details' : 'Show details'}
+      </button>
+      <p id={detailsId} hidden={!isExpanded}>{event.description}</p>
     </li>
   )
 }
