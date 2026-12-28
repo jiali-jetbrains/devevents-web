@@ -48,3 +48,7 @@ Choose a starting revision that contains the current catalogue. When rehearsing 
 ### Prompt for the web worktree session
 
 > In this worktree, use the Chrome DevTools Connect `chrome-devtools-cli` skill to open http://127.0.0.1:5174. Start the dev server here if needed. Verify that All shows four upcoming events and Frontend shows two. While Frontend is selected, search for `testing` and toggle Show past events. Confirm that Frontend Testing Fundamentals appears only when past events are included. Add an interaction test for that flow with React Testing Library and user-event, using accessible roles and labels. Run `npm test` and leave the changes ready for review.
+
+## Ticket
+
+[DEV-28: Test Kite](https://youtrack.jetbrains.com/issue/DEV-28)
