@@ -53,7 +53,7 @@ export function App() {
             </ul>
           ) : (
             <div className="empty-state">
-              <h2>No events found</h2>
+              <h2>No events match your filters.</h2>
               <p>Try another topic or search term.</p>
               <button type="button" onClick={resetFilters}>Reset filters</button>
             </div>
